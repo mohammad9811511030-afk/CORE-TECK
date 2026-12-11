@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هسته تکنولوژی | CoreTeck — فروشگاه تخصصی گجت و تجهیزات مدرن</title>
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- بارگذاری فونت فارسی وزیرمتن، روبیک، لاله‌زار و فونت لاتین آینده‌نگرانه Orbitron و Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Lalezar&family=Orbitron:wght@700;800;900&family=Rubik:wght@700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Rubik', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                        cyber: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- بارگذاری فونت فارسی وزیرمتن و فونت لاتین مدرن -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Orbitron:wght@700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+        }
+        /* استایل متالیک آبی مدرن برای لوگوتایپ CORETECK */
+        .coreteck-wordmark {
+            font-family: 'Orbitron', 'Inter', sans-serif;
+            background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 52%, #1d4ed8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(37, 99, 235, 0.35));
+        }
+
+        /* انیمیشن اختصاصی متن فارسی و انگلیسی برند در هدر */
+        @keyframes brandTitlePulse {
+            0%, 100% {
+                text-shadow: 0 0 0 rgba(59, 130, 246, 0);
+                transform: translateY(0);
+            }
+            50% {
+                text-shadow: 0 0 18px rgba(59, 130, 246, 0.32);
+                transform: translateY(-1px);
+            }
+        }
+
+        @keyframes brandAccentUnderline {
+            0%, 100% {
+                transform: scaleX(0.55);
+                opacity: 0.55;
+            }
+            50% {
+                transform: scaleX(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes subBrandShimmer {
+            0% {
+                background-position: 0% 50%;
+                letter-spacing: 0.22em;
+            }
+            50% {
+                background-position: 100% 50%;
+                letter-spacing: 0.28em;
+            }
+            100% {
+                background-position: 0% 50%;
+                letter-spacing: 0.22em;
+            }
+        }
+
+        .brand-fa-title {
+            font-family: 'Vazirmatn', 'Rubik', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            animation: brandTitlePulse 3.6s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+        }
+
+        .brand-fa-underline {
+            animation: brandAccentUnderline 3.6s ease-in-out infinite;
+            transform-origin: right center;
+        }
+
+        .brand-en-subtitle {
+            font-family: 'Orbitron', 'Inter', sans-serif;
+            background: linear-gradient(90deg, #2563eb, #38bdf8, #818cf8, #2563eb);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: subBrandShimmer 4.5s ease-in-out infinite;
+        }
+
+        .group:hover .brand-fa-title {
+            transform: translateX(-2px);
+        }
+
+        .group:hover .brand-fa-underline {
+            transform: scaleX(1.08);
+            opacity: 1;
+        }
+        /* اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(37, 99, 235, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(37, 99, 235, 0.75);
+        }
+        /* انیمیشن راهنمای ابعاد گرافیکی */
+        .dim-guide {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .guides-hidden .dim-guide {
+            opacity: 0;
+            transform: scale(0.92);
+            pointer-events: none;
+        }
+        .guides-active-border {
+            transition: outline 0.2s ease;
+        }
+        body:not(.guides-hidden) .guides-active-border {
+            outline: 2px dashed rgba(251, 191, 36, 0.75);
+            outline-offset: -3px;
+        }
+
+        /* انیمیشن اختصاصی و مدرن مونوگرام CT در هدر */
+        @keyframes ctPulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(37, 99, 235, 0.35), 0 0 28px rgba(59, 130, 246, 0.16);
+            }
+            50% {
+                box-shadow: 0 0 22px rgba(59, 130, 246, 0.65), 0 0 42px rgba(37, 99, 235, 0.32);
+            }
+        }
+
+        @keyframes ctOrbitRing {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes ctScanShimmer {
+            0% {
+                transform: translateX(-160%) skewX(-24deg);
+                opacity: 0;
+            }
+            35% {
+                opacity: 0.75;
+            }
+            70%, 100% {
+                transform: translateX(180%) skewX(-24deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes ctLogoFloat {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.45));
+            }
+            50% {
+                transform: scale(1.06) rotate(-2deg);
+                filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.85));
+            }
+        }
+
+        @keyframes ctStrokeEnergy {
+            0%, 100% {
+                opacity: 0.92;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .ct-logo-shell {
+            animation: ctPulseGlow 3s ease-in-out infinite;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .group:hover .ct-logo-shell {
+            transform: scale(1.06);
+            border-color: rgba(56, 189, 248, 0.85);
+            box-shadow: 0 0 28px rgba(37, 99, 235, 0.75), inset 0 0 14px rgba(56, 189, 248, 0.35);
+        }
+
+        .ct-logo-img {
+            animation: ctLogoFloat 3.6s ease-in-out infinite;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .group:hover .ct-logo-img {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .ct-orbit-ring {
+            border: 1.5px solid transparent;
+            background: linear-gradient(#03050a, #03050a) padding-box,
+                        conic-gradient(from 0deg, transparent 0%, #3b82f6 35%, #38bdf8 50%, transparent 75%) border-box;
+            animation: ctOrbitRing 4.2s linear infinite;
+        }
+
+        .ct-scan-beam {
+            background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.65), transparent);
+            animation: ctScanShimmer 3.2s ease-in-out infinite;
+        }
+
+        /* افکت حلقه نئونی ملایم و متحرک با تغییر رنگ خودکار دور دایره استوری‌ها */
+        @keyframes storyNeonCycle {
+            0% {
+                filter: hue-rotate(0deg) brightness(0.95);
+                box-shadow: 0 0 6px rgba(59, 130, 246, 0.35), 0 0 12px rgba(34, 211, 238, 0.18);
+            }
+            50% {
+                filter: hue-rotate(150deg) brightness(1);
+                box-shadow: 0 0 8px rgba(34, 211, 238, 0.4), 0 0 14px rgba(168, 85, 247, 0.22);
+            }
+            100% {
+                filter: hue-rotate(360deg) brightness(0.95);
+                box-shadow: 0 0 6px rgba(59, 130, 246, 0.35), 0 0 12px rgba(34, 211, 238, 0.18);
+            }
+        }
+
+        @keyframes storyRingSpin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .story-ring-active {
+            position: relative;
+            padding: 2.5px;
+            border-radius: 9999px;
+            overflow: hidden;
+            animation: storyNeonCycle 4.5s linear infinite;
+        }
+
+        .story-ring-active::before {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: conic-gradient(from 0deg, rgba(59, 130, 246, 0.78), rgba(6, 182, 212, 0.78), rgba(34, 197, 94, 0.72), rgba(168, 85, 247, 0.78), rgba(236, 72, 153, 0.75), rgba(56, 189, 248, 0.78), rgba(59, 130, 246, 0.78));
+            animation: storyRingSpin 3.4s linear infinite;
+            z-index: 0;
+        }
+
+        .story-ring-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes supportBeacon {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.55;
+            }
+            50% {
+                transform: scale(1.32);
+                opacity: 0;
+            }
+        }
+
+        @keyframes supportFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .support-float-btn {
+            animation: supportFloat 3.4s ease-in-out infinite;
+        }
+
+        .support-beacon-ring {
+            animation: supportBeacon 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* گرافیک و انیمیشن مینیمال و خاص برای متن‌های روی بنرها */
+        @keyframes bannerKeywordGlow {
+            0%, 100% {
+                background-position: 0% 50%;
+                filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.25));
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.55));
+            }
+        }
+
+        @keyframes bannerAccentScan {
+            0%, 100% {
+                transform: scaleX(0.35);
+                opacity: 0.45;
+            }
+            50% {
+                transform: scaleX(1);
+                opacity: 1;
+            }
+        }
+
+        .banner-highlight-text {
+            background: linear-gradient(90deg, #93c5fd, #38bdf8, #818cf8, #60a5fa);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: bannerKeywordGlow 4.5s ease-in-out infinite;
+        }
+
+        .banner-highlight-teal {
+            background: linear-gradient(90deg, #99f6e4, #2dd4bf, #38bdf8, #5eead4);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: bannerKeywordGlow 4.5s ease-in-out infinite;
+        }
+
+        .banner-accent-bar {
+            transform-origin: right center;
+            animation: bannerAccentScan 4s ease-in-out infinite;
+        }
+
+        /* ورود لایه‌ای و مینیمال متن‌های اسلاید فعال */
+        .hero-slide .banner-anim-1,
+        .hero-slide .banner-anim-2,
+        .hero-slide .banner-anim-3,
+        .hero-slide .banner-anim-4 {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-slide.opacity-100 .banner-anim-1 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.08s;
+        }
+        .hero-slide.opacity-100 .banner-anim-2 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.18s;
+        }
+        .hero-slide.opacity-100 .banner-anim-3 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.28s;
+        }
+        .hero-slide.opacity-100 .banner-anim-4 {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.38s;
+        }
+
+        /* انیمیشن مینیمال متن بنرهای تبلیغاتی و تخفیفی هنگام هاور */
+        .promo-banner-title {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+        }
+        .group:hover .promo-banner-title {
+            transform: translateX(-4px);
+        }
+        .promo-banner-line {
+            width: 28px;
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+        .group:hover .promo-banner-line {
+            width: 68px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060913] dark:text-slate-100 transition-colors duration-300 guides-hidden selection:bg-blue-600 selection:text-white">
+
+    <!-- نوار ابزار بالای سایت و دکمه راهنمای ابعاد گرافیکی -->
+    <div class="bg-gradient-to-l from-slate-950 via-blue-950 to-slate-950 text-white text-xs py-2 px-4 border-b border-blue-500/25">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-slate-200">
+                <span class="inline-block w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                <span>ارسال اکسپرس رایگان برای سفارش‌های بالای ۲ میلیون تومان | ضمانت اصالت و سلامت فیزیکی</span>
+            </div>
+            <!-- دکمه راهنمای ابعاد گرافیکی مخصوص طراح -->
+            <button id="toggleGuidesBtn" onclick="toggleDesignGuides()" class="flex items-center gap-2 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                </svg>
+                <span id="guideBtnText">نمایش راهنمای ابعاد گرافیکی</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- هدر شیشه‌ای چسبان (Sticky Glassmorphism Header) -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-[#070b14]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 sm:gap-5">
+            
+            <!-- هویت بصری و لوگوی اختصاصی هسته تکنولوژی / CORETECK در سمت راست -->
+            <div class="relative shrink-0">
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3.5 group">
+                    <!-- لوگوی دایره‌ای مونوگرام CT کاربر در کادر مشکی عمیق با انیمیشن اختصاصی روی لوگو -->
+                    <div class="ct-logo-shell relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#03050a] border border-blue-500/45 flex items-center justify-center overflow-hidden shrink-0">
+                        <div class="absolute inset-0 bg-radial from-blue-600/25 via-transparent to-transparent"></div>
+                        <span class="ct-orbit-ring pointer-events-none absolute inset-[1px] rounded-[15px] opacity-95"></span>
+                        <svg class="ct-logo-img w-9 h-9 sm:w-10 sm:h-10 relative z-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ctBrandBlue" x1="20" y1="12" x2="80" y2="88" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#3b82f6"/>
+                                    <stop offset="50%" stop-color="#2563eb"/>
+                                    <stop offset="100%" stop-color="#1e40af"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- قوس اصلی C از بالا-راست تا پایین-چپ با برش عمودی دقیق در پایین -->
+                            <path d="M 79.5 29 A 36 36 0 1 0 47.5 85.9" stroke="url(#ctBrandBlue)" stroke-width="10.2" stroke-linecap="butt"/>
+                            <!-- قطعه قوس پایین-راست C با شکاف عمودی از ساقه T و انتهای عمودی -->
+                            <path d="M 55.5 85.9 A 36 36 0 0 0 83.2 63.5" stroke="url(#ctBrandBlue)" stroke-width="10.2" stroke-linecap="butt"/>
+                            <!-- پره افقی چپ T (متوازی‌الاضلاع با برش مورب) -->
+                            <polygon points="31.5,38.5 46.5,38.5 42.5,47.5 27.5,47.5" fill="url(#ctBrandBlue)"/>
+                            <!-- ساقه عمودی T متصل به قوس موج‌دار صعودی سمت راست با برش مورب -->
+                            <path d="M 51.5 85.9 V 48.5 C 51.5 40.5 56.5 38.5 64 38.5 C 71.5 38.5 76.5 36.5 81.5 30.5" stroke="url(#ctBrandBlue)" stroke-width="10.2" stroke-linecap="butt" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="ct-scan-beam pointer-events-none absolute inset-y-0 w-7 z-20"></span>
+                    </div>
+                    <div>
+                        <div class="relative inline-block">
+                            <span class="brand-fa-title block text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-none">هسته تکنولوژی</span>
+                            <span class="brand-fa-underline block h-[2.5px] w-full mt-1 rounded-full bg-gradient-to-l from-blue-500 via-cyan-400 to-transparent"></span>
+                        </div>
+                        <span class="brand-en-subtitle block text-xs sm:text-[13px] font-extrabold mt-1">CORETECK</span>
+                    </div>
+                </a>
+                <!-- برچسب ابعاد لوگو -->
+                <span class="dim-guide absolute -bottom-6 right-0 whitespace-nowrap bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2 py-0.5 rounded shadow-md z-30">
+                    لوگو: 250×80 px (SVG/PNG)
+                </span>
+            </div>
+
+            <!-- لینک‌های دسترسی سریع دسته‌بندی در دسکتاپ -->
+            <nav class="hidden xl:flex items-center gap-5 text-xs font-bold text-slate-600 dark:text-slate-300">
+                <button onclick="filterByCategory('wearables')" class="hover:text-blue-500 transition cursor-pointer">گجت‌های پوشیدنی</button>
+                <button onclick="filterByCategory('audio')" class="hover:text-blue-500 transition cursor-pointer">تجهیزات صوتی</button>
+                <button onclick="filterByCategory('gaming')" class="hover:text-blue-500 transition cursor-pointer">لوازم گیمینگ</button>
+                <button onclick="filterByCategory('smarthome')" class="hover:text-blue-500 transition cursor-pointer">خانه هوشمند</button>
+            </nav>
+
+            <!-- نوار جستجوی زنده -->
+            <div class="flex-1 max-w-md relative">
+                <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="جستجوی محصول، برند یا دسته‌بندی..." 
+                    class="w-full bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 focus:border-blue-500 rounded-2xl py-2.5 pr-10 pl-9 text-xs sm:text-sm outline-none transition placeholder:text-slate-400">
+                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-500 cursor-pointer text-xs">✕</button>
+            </div>
+
+            <!-- دکمه‌های تغییر تم و سبد خرید با رنگ آبی برند (#2563EB) -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="toggleTheme()" aria-label="تغییر تم" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition cursor-pointer">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-gradient-to-l from-[#2563EB] to-[#1D4ED8] hover:from-blue-500 hover:to-blue-600 text-white px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">سبد خرید</span>
+                    <span id="cartBadge" class="bg-slate-950 text-blue-300 font-extrabold text-xs w-5 h-5 rounded-full flex items-center justify-center">۰</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی فروشگاه -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-12">
+
+        <!-- نوار استوری‌های تعاملی هسته تکنولوژی (Interactive Story Bar) -->
+        <section aria-label="استوری‌های ویژه" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    <h2 class="text-sm sm:text-base font-black">استوری‌های زنده و بررسی سریع</h2>
+                </div>
+                <span class="dim-guide bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-md shadow">
+                    📐 آواتار استوری: 240×240 px (1:1)
+                </span>
+            </div>
+            <div id="storiesRow" class="flex items-center gap-4 overflow-x-auto pb-2">
+                <!-- استوری‌ها با جاوااسکریپت رندر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- ۱. اسلایدر بنر تمام‌تصویر (Full-Width Visual Hero Slider) -->
+        <section aria-label="بنرهای ویژه">
+            <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl guides-active-border">
+                
+                <!-- راهنمای ابعاد گرافیکی بنر اسلایدر -->
+                <div class="dim-guide absolute top-4 right-4 z-30 bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-extrabold shadow-xl flex items-center gap-2">
+                    <span>📐 اسلایدر اصلی: 1920×600 px (دسکتاپ) | 800×600 px (موبایل) — WebP</span>
+                </div>
+
+                <!-- اسلایدها -->
+                <div id="heroSlides" class="relative h-[380px] sm:h-[450px] lg:h-[500px] w-full bg-slate-950">
+                    
+                    <!-- اسلاید ۱: تجهیزات گیمینگ -->
+                    <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1920&q=85" 
+                             onerror="this.src='https://placehold.co/1920x600/0f172a/3b82f6?text=CORETECK+GAMING+SETUP'"
+                             alt="ستاپ حرفه‌ای گیمینگ هسته تکنولوژی" class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
+                        <!-- گرادینت ملایم فقط در سمت راست برای خوانایی متن و حفظ زیبایی تصویر -->
+                        <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/55 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center px-6 sm:px-14 lg:px-20">
+                            <div class="max-w-xl space-y-4 text-white border-r-2 border-blue-500/70 pr-4 sm:pr-6">
+                                <div class="banner-anim-1 flex items-center gap-2.5">
+                                    <span class="inline-flex items-center gap-2 bg-blue-600/20 backdrop-blur-md border border-blue-400/40 text-blue-200 text-[11px] font-extrabold px-3.5 py-1 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                                        <span class="font-cyber tracking-widest">CORETECK PRO SERIES</span>
+                                    </span>
+                                    <span class="hidden sm:inline-block text-[11px] font-bold text-slate-400 tracking-wider">// نسل جدید عملکرد</span>
+                                </div>
+                                <div class="banner-anim-2 space-y-2">
+                                    <h1 class="text-2xl sm:text-4xl lg:text-[44px] font-black leading-[1.2] tracking-tight">
+                                        قدرت و سرعت در <span class="banner-highlight-text">هسته ستاپ</span> شما
+                                    </h1>
+                                    <div class="banner-accent-bar h-[2px] w-32 rounded-full bg-gradient-to-l from-blue-400 via-cyan-400 to-transparent"></div>
+                                </div>
+                                <p class="banner-anim-3 text-slate-200/90 text-xs sm:text-[15px] leading-relaxed max-w-md font-medium">
+                                    جدیدترین تجهیزات گیمینگ، مانیتورهای اولتراواید و لوازم جانبی حرفه‌ای با طراحی مهندسی و گارانتی اصلی.
+                                </p>
+                                <div class="banner-anim-4 pt-1 flex items-center gap-3">
+                                    <button onclick="filterByCategory('gaming'); scrollToProducts()" class="group/btn inline-flex items-center gap-2 bg-gradient-to-l from-[#2563EB] to-blue-500 hover:from-blue-500 hover:to-cyan-500 text-white font-black px-6 py-3 rounded-2xl text-xs sm:text-sm shadow-lg shadow-blue-600/35 transition-all cursor-pointer">
+                                        <span>مشاهده تجهیزات گیمینگ</span>
+                                        <span class="transition-transform duration-300 group-hover/btn:-translate-x-1">←</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- اسلاید ۲: هدفون و صدای پرچمدار -->
+                    <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1920&q=85" 
+                             onerror="this.src='https://placehold.co/1920x600/1e1b4b/818cf8?text=CORETECK+FLAGSHIP+AUDIO'"
+                             alt="هدفون‌های پرچمدار هسته تکنولوژی" class="w-full h-full object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/50 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center px-6 sm:px-14 lg:px-20">
+                            <div class="max-w-xl space-y-4 text-white border-r-2 border-indigo-400/70 pr-4 sm:pr-6">
+                                <div class="banner-anim-1 flex items-center gap-2.5">
+                                    <span class="inline-flex items-center gap-2 bg-indigo-500/20 backdrop-blur-md border border-indigo-400/40 text-indigo-200 text-[11px] font-extrabold px-3.5 py-1 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-300 animate-ping"></span>
+                                        <span>STUDIO ACOUSTIC LAB</span>
+                                    </span>
+                                    <span class="hidden sm:inline-block text-[11px] font-bold text-slate-400">// خلوص فرکانس</span>
+                                </div>
+                                <div class="banner-anim-2 space-y-2">
+                                    <h2 class="text-2xl sm:text-4xl lg:text-[44px] font-black leading-[1.2] tracking-tight">
+                                        غرق در موسیقی با <span class="banner-highlight-text">حذف نویز هوشمند</span>
+                                    </h2>
+                                    <div class="banner-accent-bar h-[2px] w-32 rounded-full bg-gradient-to-l from-indigo-400 via-sky-400 to-transparent"></div>
+                                </div>
+                                <p class="banner-anim-3 text-slate-200/90 text-xs sm:text-[15px] leading-relaxed max-w-md font-medium">
+                                    مجموعه‌ای از برترین هدفون‌های بی‌سیم و ایرفون‌های پرچمدار دنیا با تفکیک صوتی بی‌رقیب در هسته تکنولوژی.
+                                </p>
+                                <div class="banner-anim-4 pt-1">
+                                    <button onclick="filterByCategory('audio'); scrollToProducts()" class="group/btn inline-flex items-center gap-2 bg-gradient-to-l from-indigo-600 to-blue-500 hover:from-indigo-500 hover:to-sky-500 text-white font-black px-6 py-3 rounded-2xl text-xs sm:text-sm shadow-lg shadow-indigo-500/30 transition-all cursor-pointer">
+                                        <span>خرید تجهیزات صوتی</span>
+                                        <span class="transition-transform duration-300 group-hover/btn:-translate-x-1">←</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- اسلاید ۳: گجت‌های پوشیدنی و ساعت هوشمند -->
+                    <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
+                        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1920&q=85" 
+                             onerror="this.src='https://placehold.co/1920x600/042f2e/2dd4bf?text=CORETECK+WEARABLES'"
+                             alt="ساعت‌های هوشمند هسته تکنولوژی" class="w-full h-full object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/50 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center px-6 sm:px-14 lg:px-20">
+                            <div class="max-w-xl space-y-4 text-white border-r-2 border-teal-400/70 pr-4 sm:pr-6">
+                                <div class="banner-anim-1 flex items-center gap-2.5">
+                                    <span class="inline-flex items-center gap-2 bg-teal-500/20 backdrop-blur-md border border-teal-400/40 text-teal-200 text-[11px] font-extrabold px-3.5 py-1 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-teal-300 animate-ping"></span>
+                                        <span>TITANIUM WEARABLES</span>
+                                    </span>
+                                    <span class="hidden sm:inline-block text-[11px] font-bold text-slate-400">// پایش دقیق سلامت</span>
+                                </div>
+                                <div class="banner-anim-2 space-y-2">
+                                    <h2 class="text-2xl sm:text-4xl lg:text-[44px] font-black leading-[1.2] tracking-tight">
+                                        ساعت‌های هوشمند <span class="banner-highlight-teal">نسل جدید</span>
+                                    </h2>
+                                    <div class="banner-accent-bar h-[2px] w-32 rounded-full bg-gradient-to-l from-teal-300 via-cyan-400 to-transparent"></div>
+                                </div>
+                                <p class="banner-anim-3 text-slate-200/90 text-xs sm:text-[15px] leading-relaxed max-w-md font-medium">
+                                    پایش هوشمند ضربان قلب، بدنه تیتانیومی مقاوم و هماهنگی کامل با گوشی هوشمند شما.
+                                </p>
+                                <div class="banner-anim-4 pt-1">
+                                    <button onclick="filterByCategory('wearables'); scrollToProducts()" class="group/btn inline-flex items-center gap-2 bg-gradient-to-l from-teal-400 to-cyan-400 hover:from-teal-300 hover:to-cyan-300 text-slate-950 font-black px-6 py-3 rounded-2xl text-xs sm:text-sm shadow-lg shadow-teal-500/30 transition-all cursor-pointer">
+                                        <span>مشاهده گجت‌های پوشیدنی</span>
+                                        <span class="transition-transform duration-300 group-hover/btn:-translate-x-1">←</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دکمه‌های ناوبری اسلایدر -->
+                <button onclick="prevSlide()" aria-label="اسلاید قبلی" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/50 hover:bg-[#2563EB] text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+                <button onclick="nextSlide()" aria-label="اسلاید بعدی" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/50 hover:bg-[#2563EB] text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+
+                <!-- نشانگرهای اسلاید -->
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-slate-950/50 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+                    <button onclick="goToSlide(0)" class="slider-dot w-7 h-2 rounded-full bg-blue-500 transition-all cursor-pointer"></button>
+                    <button onclick="goToSlide(1)" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all cursor-pointer"></button>
+                    <button onclick="goToSlide(2)" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/80 transition-all cursor-pointer"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- نوار بررسی سریع زیر بنر اصلی (Quick Review Strip Under Hero) -->
+        <section aria-label="بررسی‌های تخصصی زیر بنر" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div onclick="openReviewModal(0)" class="group cursor-pointer rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 p-4 flex items-center gap-3.5 transition shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-blue-600/10 border border-blue-500/25 text-blue-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-blue-500">بررسی تخصصی گیمینگ</span>
+                        <span class="text-[11px] font-extrabold text-amber-400">★ ۹.۴/۱۰</span>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-black truncate mt-0.5">تست تاخیر و ارگونومی کیبوردهای کاستوم</h3>
+                </div>
+            </div>
+
+            <div onclick="openReviewModal(1)" class="group cursor-pointer rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 p-4 flex items-center gap-3.5 transition shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-indigo-400">مقایسه کیفیت صدا</span>
+                        <span class="text-[11px] font-extrabold text-amber-400">★ ۹.۷/۱۰</span>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-black truncate mt-0.5">قدرت حذف نویز هدفون‌های پرچمدار در سفر</h3>
+                </div>
+            </div>
+
+            <div onclick="openReviewModal(2)" class="group cursor-pointer rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 hover:border-blue-500/60 p-4 flex items-center gap-3.5 transition shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-cyan-400">آزمون شارژ و باتری</span>
+                        <span class="text-[11px] font-extrabold text-amber-400">★ ۹.۲/۱۰</span>
+                    </div>
+                    <h3 class="text-xs sm:text-sm font-black truncate mt-0.5">عملکرد واقعی پاوربانک‌های GaN پرقدرت</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۲. کارت‌های تصویری دسته‌بندی (Visual Category Cards 1:1) -->
+        <section aria-label="دسته‌بندی‌های فروشگاه" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black">دسته‌بندی‌های محصولات</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">انتخاب سریع بر اساس نوع گجت و تجهیزات</p>
+                </div>
+                <span class="dim-guide bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-xl shadow">
+                    📐 کاور دسته‌بندی: 500×500 px (نسبت 1:1)
+                </span>
+            </div>
+
+            <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- کارت‌های تصویری دسته‌بندی با JS ساخته می‌شوند -->
+            </div>
+        </section>
+
+        <!-- ۳. بنرهای تبلیغاتی دوگانه (Promotional Bento / Dual Visual Banners 800x400) -->
+        <section aria-label="بنرهای تبلیغاتی بزرگ" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- بنر تبلیغاتی ۱ -->
+            <div class="relative h-56 sm:h-64 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 group guides-active-border transition-colors">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=85" 
+                     onerror="this.src='https://placehold.co/800x400/1e1b4b/38bdf8?text=MECHANICAL+KEYBOARDS'"
+                     alt="کیبوردهای مکانیکال و کاستوم" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/60 to-transparent"></div>
+                <span class="dim-guide absolute top-3 left-3 bg-amber-400 text-slate-950 font-extrabold text-[11px] px-2.5 py-0.5 rounded-lg z-20">
+                    بنر تبلیغاتی: 800×400 px
+                </span>
+                <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-center items-start text-white max-w-sm space-y-2.5">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-cyan-300 bg-cyan-500/15 border border-cyan-400/30 px-2.5 py-0.5 rounded-full">
+                        <span class="font-cyber text-[10px]">CUSTOM GEAR</span>
+                        <span>• کلکسیون جدید</span>
+                    </span>
+                    <h3 class="promo-banner-title text-xl sm:text-2xl font-black leading-snug">
+                        تجهیزات حرفه‌ای <span class="text-cyan-300">میز کار و گیمینگ</span>
+                    </h3>
+                    <div class="promo-banner-line h-[2px] rounded-full bg-gradient-to-l from-cyan-400 to-transparent"></div>
+                    <button onclick="filterByCategory('gaming'); scrollToProducts()" class="mt-1 bg-white/10 hover:bg-cyan-400 hover:text-slate-950 backdrop-blur-md border border-white/25 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition cursor-pointer">
+                        مشاهده محصولات ←
+                    </button>
+                </div>
+            </div>
+
+            <!-- بنر تبلیغاتی ۲ -->
+            <div class="relative h-56 sm:h-64 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 group guides-active-border transition-colors">
+                <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=85" 
+                     onerror="this.src='https://placehold.co/800x400/0f172a/818cf8?text=SMART+HOME+GADGETS'"
+                     alt="تجهیزات خانه هوشمند" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/60 to-transparent"></div>
+                <span class="dim-guide absolute top-3 left-3 bg-amber-400 text-slate-950 font-extrabold text-[11px] px-2.5 py-0.5 rounded-lg z-20">
+                    بنر تبلیغاتی: 800×400 px
+                </span>
+                <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-center items-start text-white max-w-sm space-y-2.5">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-indigo-300 bg-indigo-500/15 border border-indigo-400/30 px-2.5 py-0.5 rounded-full">
+                        <span class="font-cyber text-[10px]">SMART SPACE</span>
+                        <span>• اتوماسیون مدرن</span>
+                    </span>
+                    <h3 class="promo-banner-title text-xl sm:text-2xl font-black leading-snug">
+                        گجت‌های هوشمند و <span class="text-indigo-300">نورپردازی مدرن</span>
+                    </h3>
+                    <div class="promo-banner-line h-[2px] rounded-full bg-gradient-to-l from-indigo-400 to-transparent"></div>
+                    <button onclick="filterByCategory('smarthome'); scrollToProducts()" class="mt-1 bg-white/10 hover:bg-indigo-500 backdrop-blur-md border border-white/25 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition cursor-pointer">
+                        خرید تجهیزات هوشمند ←
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- بنرهای ریز و درشت ترکیبی (Mixed Large & Mini Promo Banners) -->
+        <section aria-label="بنرهای ریز و درشت ویژه" class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-black">پیشنهادهای لحظه‌ای و بنرهای کمپین</h2>
+                <span class="dim-guide bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-md shadow">
+                    📐 بنر درشت: 1200×420 px | بنر ریز: 600×240 px
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- بنر درشت افقی -->
+                <div class="lg:col-span-7 relative h-44 sm:h-48 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 group guides-active-border transition-colors">
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.src='https://placehold.co/1200x420/0f172a/3b82f6?text=CORETECK+CREATOR+GEAR'"
+                         alt="تجهیزات تولید محتوا و عکاسی" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/55 to-transparent"></div>
+                    <span class="dim-guide absolute top-2.5 left-2.5 bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2 py-0.5 rounded z-20">
+                        1200×420 px
+                    </span>
+                    <div class="relative z-10 h-full p-6 flex flex-col justify-center items-start text-white max-w-md space-y-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-blue-300 bg-blue-500/15 border border-blue-400/35 px-2.5 py-0.5 rounded-full">
+                            <span class="font-cyber text-[10px]">CREATOR STUDIO</span>
+                            <span>• پکیج کریتورها</span>
+                        </span>
+                        <h3 class="promo-banner-title text-lg sm:text-xl font-black leading-snug">
+                            دوربین، میکروفون و <span class="text-blue-300">نورپردازی استودیویی</span>
+                        </h3>
+                        <div class="promo-banner-line h-[2px] rounded-full bg-gradient-to-l from-blue-400 to-transparent"></div>
+                        <button onclick="filterByCategory('camera'); scrollToProducts()" class="text-xs font-extrabold text-cyan-300 group-hover:text-white transition cursor-pointer">
+                            مشاهده کلکسیون ←
+                        </button>
+                    </div>
+                </div>
+
+                <!-- دو بنر ریز عمودی-چیدمانی در ستون کناری -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                    <div onclick="filterByCategory('accessories'); scrollToProducts()" class="relative h-20 sm:h-22 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 group cursor-pointer guides-active-border transition-colors">
+                        <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/600x240/090d16/60a5fa?text=FAST+CHARGERS'"
+                             alt="شارژر سریع و کابل" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/65 to-slate-950/20"></div>
+                        <span class="dim-guide absolute top-1.5 left-1.5 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                            600×240 px
+                        </span>
+                        <div class="relative z-10 h-full px-4 flex items-center justify-between text-white">
+                            <div>
+                                <span class="text-[10px] text-blue-300 font-extrabold tracking-wide block">⚡ شارژ سریع GaN</span>
+                                <h4 class="promo-banner-title text-xs sm:text-sm font-black mt-0.5">آداپتور و کابل‌های پرسرعت</h4>
+                            </div>
+                            <span class="w-7 h-7 rounded-lg bg-white/10 group-hover:bg-blue-600 flex items-center justify-center text-xs transition-colors">←</span>
+                        </div>
+                    </div>
+
+                    <div onclick="filterByCategory('wearables'); scrollToProducts()" class="relative h-20 sm:h-22 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 group cursor-pointer guides-active-border transition-colors">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+                             onerror="this.src='https://placehold.co/600x240/090d16/38bdf8?text=SMART+BANDS'"
+                             alt="بند و ساعت هوشمند" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/65 to-slate-950/20"></div>
+                        <span class="dim-guide absolute top-1.5 left-1.5 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                            600×240 px
+                        </span>
+                        <div class="relative z-10 h-full px-4 flex items-center justify-between text-white">
+                            <div>
+                                <span class="text-[10px] text-cyan-300 font-extrabold tracking-wide block">⌚ بند و ساعت هوشمند</span>
+                                <h4 class="promo-banner-title text-xs sm:text-sm font-black mt-0.5">پایش خواب و ورزش روزانه</h4>
+                            </div>
+                            <span class="w-7 h-7 rounded-lg bg-white/10 group-hover:bg-cyan-500 group-hover:text-slate-950 flex items-center justify-center text-xs transition-colors">←</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بنرهای تخفیفی ویژه ۲٪ هسته تکنولوژی (2% Special Discount Banners) -->
+        <section aria-label="بنرهای تخفیف ۲ درصدی" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-blue-600/15 text-blue-400 border border-blue-500/35 text-xs font-black px-2.5 py-1 rounded-lg">۲٪ تخفیف ویژه</span>
+                    <h2 class="text-base sm:text-lg font-black">بنرهای تخفیف ۲٪ خرید آنلاین و ستاپ</h2>
+                </div>
+                <span class="dim-guide bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-md shadow">
+                    📐 بنر تخفیفی ۲٪: 720×260 px (WebP)
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- بنر تخفیف ۲٪ اول -->
+                <div onclick="filterByCategory('audio'); scrollToProducts()" class="relative h-36 rounded-3xl overflow-hidden border border-blue-500/30 hover:border-blue-400 group cursor-pointer guides-active-border shadow-lg shadow-blue-950/20 transition-colors">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=720&q=80"
+                         onerror="this.src='https://placehold.co/720x260/090d16/3b82f6?text=2%25+OFF+AUDIO'"
+                         alt="تخفیف ۲ درصدی تجهیزات صوتی" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/70 to-blue-950/35"></div>
+                    <span class="dim-guide absolute top-2 left-2 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                        720×260 px
+                    </span>
+                    <div class="relative z-10 h-full p-4 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-[#2563EB] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-sm">۲٪ تخفیف فوری</span>
+                            <span class="font-cyber text-[10px] text-blue-300 bg-blue-950/70 border border-blue-400/30 px-2 py-0.5 rounded-md font-bold">CODE: CORE2</span>
+                        </div>
+                        <div>
+                            <h3 class="promo-banner-title text-sm sm:text-base font-black">هدفون و <span class="text-blue-300">ایرفون‌های منتخب</span></h3>
+                            <div class="promo-banner-line h-[1.5px] rounded-full bg-blue-400 my-1"></div>
+                            <p class="text-[11px] text-slate-300">کسر خودکار ۲٪ در سبد خرید تجهیزات صوتی</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بنر تخفیف ۲٪ دوم -->
+                <div onclick="filterByCategory('gaming'); scrollToProducts()" class="relative h-36 rounded-3xl overflow-hidden border border-cyan-500/30 hover:border-cyan-400 group cursor-pointer guides-active-border shadow-lg shadow-blue-950/20 transition-colors">
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=720&q=80"
+                         onerror="this.src='https://placehold.co/720x260/090d16/22d3ee?text=2%25+OFF+GAMING'"
+                         alt="تخفیف ۲ درصدی لوازم گیمینگ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/70 to-cyan-950/35"></div>
+                    <span class="dim-guide absolute top-2 left-2 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                        720×260 px
+                    </span>
+                    <div class="relative z-10 h-full p-4 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-cyan-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-sm">۲٪ تخفیف گیمر</span>
+                            <span class="font-cyber text-[10px] text-cyan-300 bg-cyan-950/70 border border-cyan-400/30 px-2 py-0.5 rounded-md font-bold">PRO SETUP</span>
+                        </div>
+                        <div>
+                            <h3 class="promo-banner-title text-sm sm:text-base font-black">ماوس، کیبورد و <span class="text-cyan-300">کنترلر حرفه‌ای</span></h3>
+                            <div class="promo-banner-line h-[1.5px] rounded-full bg-cyan-400 my-1"></div>
+                            <p class="text-[11px] text-slate-300">مزایای ویژه اعضای باشگاه هسته تکنولوژی</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بنر تخفیف ۲٪ سوم -->
+                <div onclick="filterByCategory('accessories'); scrollToProducts()" class="relative h-36 rounded-3xl overflow-hidden border border-indigo-500/30 hover:border-indigo-400 group cursor-pointer guides-active-border shadow-lg shadow-blue-950/20 transition-colors">
+                    <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=720&q=80"
+                         onerror="this.src='https://placehold.co/720x260/090d16/818cf8?text=2%25+OFF+CHARGERS'"
+                         alt="تخفیف ۲ درصدی شارژر و لوازم جانبی" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/70 to-indigo-950/35"></div>
+                    <span class="dim-guide absolute top-2 left-2 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                        720×260 px
+                    </span>
+                    <div class="relative z-10 h-full p-4 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-indigo-500 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-sm">۲٪ تخفیف نقدی</span>
+                            <span class="font-cyber text-[10px] text-indigo-300 bg-indigo-950/70 border border-indigo-400/30 px-2 py-0.5 rounded-md font-bold">GAN POWER</span>
+                        </div>
+                        <div>
+                            <h3 class="promo-banner-title text-sm sm:text-base font-black">پاوربانک و <span class="text-indigo-300">شارژرهای GaN</span></h3>
+                            <div class="promo-banner-line h-[1.5px] rounded-full bg-indigo-400 my-1"></div>
+                            <p class="text-[11px] text-slate-300">تخفیف ۲٪ اختصاصی روی لوازم جانبی پرمصرف</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بنرهای تخفیفی ویژه ۲٪ هسته تکنولوژی (2% Special Discount Banners) -->
+        <section aria-label="بنرهای تخفیف ۲ درصدی" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-blue-600/15 text-blue-400 border border-blue-500/35 text-xs font-black px-2.5 py-1 rounded-lg">۲٪ تخفیف ویژه</span>
+                    <h2 class="text-base sm:text-lg font-black">بنرهای تخفیف ۲٪ خرید آنلاین و ستاپ</h2>
+                </div>
+                <span class="dim-guide bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-md shadow">
+                    📐 بنر تخفیفی ۲٪: 720×260 px (WebP)
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- بنر تخفیف ۲٪ اول -->
+                <div onclick="filterByCategory('audio'); scrollToProducts()" class="relative h-36 rounded-3xl overflow-hidden border border-blue-500/30 group cursor-pointer guides-active-border shadow-lg shadow-blue-950/20">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=720&q=80"
+                         onerror="this.src='https://placehold.co/720x260/090d16/3b82f6?text=2%25+OFF+AUDIO'"
+                         alt="تخفیف ۲ درصدی تجهیزات صوتی" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/65 to-blue-950/35"></div>
+                    <span class="dim-guide absolute top-2 left-2 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                        720×260 px
+                    </span>
+                    <div class="relative z-10 h-full p-4 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-[#2563EB] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">۲٪ تخفیف فوری</span>
+                            <span class="text-[11px] text-blue-300 font-bold">کد: CORE2</span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black">هدفون و ایرفون‌های منتخب</h3>
+                            <p class="text-[11px] text-slate-300 mt-0.5">کسر خودکار ۲٪ در سبد خرید تجهیزات صوتی</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بنر تخفیف ۲٪ دوم -->
+                <div onclick="filterByCategory('gaming'); scrollToProducts()" class="relative h-36 rounded-3xl overflow-hidden border border-cyan-500/30 group cursor-pointer guides-active-border shadow-lg shadow-blue-950/20">
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=720&q=80"
+                         onerror="this.src='https://placehold.co/720x260/090d16/22d3ee?text=2%25+OFF+GAMING'"
+                         alt="تخفیف ۲ درصدی لوازم گیمینگ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/65 to-cyan-950/35"></div>
+                    <span class="dim-guide absolute top-2 left-2 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                        720×260 px
+                    </span>
+                    <div class="relative z-10 h-full p-4 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-cyan-500 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-full">۲٪ تخفیف گیمر</span>
+                            <span class="text-[11px] text-cyan-300 font-bold">پکیج ستاپ</span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black">ماوس، کیبورد و کنترلر حرفه‌ای</h3>
+                            <p class="text-[11px] text-slate-300 mt-0.5">مزایای ویژه اعضای باشگاه هسته تکنولوژی</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بنر تخفیف ۲٪ سوم -->
+                <div onclick="filterByCategory('accessories'); scrollToProducts()" class="relative h-36 rounded-3xl overflow-hidden border border-indigo-500/30 group cursor-pointer guides-active-border shadow-lg shadow-blue-950/20">
+                    <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=720&q=80"
+                         onerror="this.src='https://placehold.co/720x260/090d16/818cf8?text=2%25+OFF+CHARGERS'"
+                         alt="تخفیف ۲ درصدی شارژر و لوازم جانبی" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-l from-slate-950/95 via-slate-950/65 to-indigo-950/35"></div>
+                    <span class="dim-guide absolute top-2 left-2 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded z-20">
+                        720×260 px
+                    </span>
+                    <div class="relative z-10 h-full p-4 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-indigo-500 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">۲٪ تخفیف نقدی</span>
+                            <span class="text-[11px] text-indigo-300 font-bold">پرداخت آنلاین</span>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black">پاوربانک و شارژرهای GaN</h3>
+                            <p class="text-[11px] text-slate-300 mt-0.5">تخفیف ۲٪ اختصاصی روی لوازم جانبی پرمصرف</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ۴. شبکه محصولات تصویرمحور (Image-First Product Grid 1:1) -->
+        <section id="productsSection" aria-label="محصولات هسته تکنولوژی" class="space-y-6 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-xl sm:text-2xl font-black">منتخب محصولات هسته تکنولوژی</h2>
+                    <span id="activeFilterBadge" class="hidden bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30 text-xs font-bold px-3 py-1 rounded-full items-center gap-2">
+                        <span id="activeFilterText"></span>
+                        <button onclick="resetFilters()" class="hover:text-rose-500 cursor-pointer">✕</button>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="dim-guide bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-xl shadow">
+                        📐 تصویر محصول: 1000×1000 px (1:1)
+                    </span>
+                    <select id="sortSelect" onchange="renderProducts()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-blue-500">
+                        <option value="featured">مرتب‌سازی: برگزیده‌ها</option>
+                        <option value="price-asc">ارزان‌ترین</option>
+                        <option value="price-desc">گران‌ترین</option>
+                        <option value="rating">محبوب‌ترین</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- کارت‌های محصول با تمرکز بر تصویر بزرگ مربعی (فشرده‌تر و پربارتر) -->
+            <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4">
+                <!-- با جاوااسکریپت رندر می‌شود -->
+            </div>
+
+            <!-- وضعیت خالی بودن جستجو -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900/50 rounded-3xl border border-slate-200 dark:border-slate-800">
+                <p class="text-lg font-bold">محصولی با این مشخصات یافت نشد</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">عبارت جستجو را تغییر دهید یا فیلتر دسته‌بندی را بردارید.</p>
+                <button onclick="resetFilters()" class="mt-4 bg-[#2563EB] hover:bg-blue-500 text-white text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl transition cursor-pointer">
+                    نمایش همه محصولات
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- فوتر تخصصی هسته تکنولوژی (CoreTeck) -->
+    <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#050810]">
+        <!-- نوار تضمین‌ها و مزایای خرید -->
+        <div class="border-b border-slate-200 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 grid grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-600/10 border border-blue-500/25 text-blue-500 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-xs sm:text-sm">ضمانت اصالت کالا</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">تضمین اورجینال بودن تمام گجت‌ها</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-xs sm:text-sm">ارسال سریع و ایمن</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">تحویل اکسپرس به سراسر کشور</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-xs sm:text-sm">پشتیبانی تخصصی</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">مشاوره فنی قبل و بعد از خرید</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-xs sm:text-sm">۷ روز ضمانت بازگشت</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">بازگشت بی‌قیدوشرط در صورت مغایرت</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- اطلاعات برند و لینک‌های فوتر -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-black border border-blue-500/40 flex items-center justify-center p-1">
+                        <svg class="w-7 h-7" viewBox="0 0 120 120" fill="none">
+                            <path d="M89.5 34.5C82.4 25.6 71.5 20 59.3 20C38 20 20.8 37.2 20.8 58.5C20.8 78.6 36.1 95.1 55.7 96.9V58.5C55.7 52.2 60.8 47.1 67.1 47.1H74.5C80.5 47.1 86.2 44.1 89.6 39.1L92.5 34.8" stroke="#2563EB" stroke-width="11"/>
+                            <path d="M64.8 96.8C77.5 95.3 88.4 87.7 94 76.8H64.8V61.5C64.8 58.2 67.5 55.5 70.8 55.5H76.5C85.5 55.5 93.8 50.8 98.4 43.1" stroke="#1D4ED8" stroke-width="10.5"/>
+                            <polygon points="35,44 54,44 49,54 30,54" fill="#3B82F6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-black text-base block">هسته تکنولوژی</span>
+                        <span class="font-cyber text-[10px] tracking-[0.2em] text-blue-500 font-bold block">CORETECK</span>
+                    </div>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">
+                    مرجع تخصصی بررسی و فروش جدیدترین گجت‌ها، تجهیزات صوتی، ساعت‌های هوشمند و لوازم گیمینگ. طراحی شده با ساختار تصویرمحور برای نمایش حرفه‌ای محصولات.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-3">دسته‌بندی‌های اصلی</h4>
+                <ul class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                    <li><button onclick="filterByCategory('wearables'); scrollToProducts()" class="hover:text-blue-400 cursor-pointer">گجت‌های پوشیدنی</button></li>
+                    <li><button onclick="filterByCategory('audio'); scrollToProducts()" class="hover:text-blue-400 cursor-pointer">تجهیزات صوتی</button></li>
+                    <li><button onclick="filterByCategory('gaming'); scrollToProducts()" class="hover:text-blue-400 cursor-pointer">لوازم گیمینگ</button></li>
+                    <li><button onclick="filterByCategory('smarthome'); scrollToProducts()" class="hover:text-blue-400 cursor-pointer">خانه هوشمند</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-3">خدمات مشتریان</h4>
+                <ul class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                    <li>پیگیری وضعیت سفارش</li>
+                    <li>شرایط گارانتی و خدمات پس از فروش</li>
+                    <li>راهنمای انتخاب و خرید گجت</li>
+                    <li>تماس با کارشناسان هسته تکنولوژی</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-3">مجوزها و نمادهای اعتماد</h4>
+                <div class="flex items-center gap-3">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] text-slate-400 text-center p-1.5">
+                        نماد اعتماد الکترونیکی
+                    </div>
+                    <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-[10px] text-slate-400 text-center p-1.5">
+    <!-- مودال نمایش استوری و بررسی فنی -->
+    <div id="storyReviewModal" onclick="if(event.target===this) closeStoryReviewModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div id="storyReviewContent" class="p-5 sm:p-6 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- مودال نمایش سریع و گالری تصاویر محصول (Quick View Modal) -->
+    <div id="productModal" onclick="if(event.target===this) closeProductModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl">
+            <div class="p-5 sm:p-7 relative">
+                <button onclick="closeProductModal()" aria-label="بستن" class="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center transition cursor-pointer">
+                    ✕
+                </button>
+                <div id="modalContent" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                    <!-- محتوای مودال با جاوااسکریپت پر می‌شود -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- کشوی سبد خرید (Slide-Over Cart Drawer) -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <h3 class="text-lg font-black">سبد خرید شما</h3>
+                <span id="drawerCount" class="text-xs bg-blue-500/15 text-blue-600 dark:text-blue-400 font-bold px-2.5 py-0.5 rounded-full">۰ کالا</span>
+            </div>
+            <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center transition cursor-pointer">✕</button>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- آیتم‌های سبد خرید -->
+        </div>
+
+        <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 space-y-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-slate-500 dark:text-slate-400">مبلغ قابل پرداخت:</span>
+                <span id="cartTotal" class="text-lg font-black text-blue-600 dark:text-blue-400">۰ تومان</span>
+            </div>
+            <button onclick="checkoutDemo()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-[#2563EB] to-[#1D4ED8] hover:from-blue-500 hover:to-blue-600 text-white font-black text-sm shadow-lg shadow-blue-600/25 transition cursor-pointer">
+                ادامه و تکمیل سفارش
+            </button>
+        </div>
+    </aside>
+
+    <!-- اعلان شناور (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5 border border-cyan-500/40">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+        <span id="toastMessage">به سبد خرید اضافه شد</span>
+    </div>
+
+    <!-- آیکون نمایشی انیمیشن‌دار پشتیبانی آنلاین شناور در پایین صفحه -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <button type="button" onclick="openSupportModal()" aria-label="پشتیبانی آنلاین هسته تکنولوژی" class="support-float-btn group relative flex items-center gap-2.5 bg-gradient-to-l from-[#2563EB] via-blue-600 to-cyan-500 text-white pl-4 pr-2.5 py-2.5 rounded-full shadow-xl shadow-blue-600/35 border border-white/25 cursor-pointer">
+            <span class="support-beacon-ring pointer-events-none absolute inset-0 rounded-full border-2 border-cyan-400/70"></span>
+            <span class="relative w-9 h-9 rounded-full bg-slate-950/35 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                </svg>
+                <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-blue-600"></span>
+            </span>
+            <div class="text-right leading-tight">
+                <span class="block text-[11px] font-black">پشتیبانی آنلاین</span>
+                <span class="block text-[9px] text-blue-100">پاسخگویی سریع CoreTeck</span>
+            </div>
+        </button>
+    </div>
+
+    <script>
+        // استوری‌های تعاملی هسته تکنولوژی (CoreTeck Stories)
+        const stories = [
+            {
+                id: 'st1',
+                title: 'آنباکس XM5',
+                tag: 'بررسی ویدیویی',
+                rating: '۹.۷',
+                image: 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=400&q=80',
+                summary: 'حذف نویز تطبیقی دو پردازنده‌ای، پدهای نرم و باتری ۳۰ ساعته؛ یکی از متعادل‌ترین هدفون‌های بی‌سیم برای کار و سفر.',
+                productId: 1
+            },
+            {
+                id: 'st2',
+                title: 'واچ سری ۱۰',
+                tag: 'گجت جدید',
+                rating: '۹.۵',
+                image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=400&q=80',
+                summary: 'بدنه سبک تیتانیومی با نمایشگر زاویه-باز روشن‌تر و شارژ سریع‌تر برای پایش مداوم تمرینات و سلامت.',
+                productId: 2
+            },
+            {
+                id: 'st3',
+                title: 'کیبورد Q1 Pro',
+                tag: 'تست سوییچ',
+                rating: '۹.۴',
+                image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=400&q=80',
+                summary: 'ساختار گسکت‌مونت آلومینیومی با صدای تایپ عمیق و بی‌سیم پایدار برای برنامه‌نویسان و گیمرها.',
+                productId: 3
+            },
+            {
+                id: 'st4',
+                title: 'پاوربانک ۲۰۰W',
+                tag: 'آزمون توان',
+                rating: '۹.۳',
+                image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=400&q=80',
+                summary: 'نمایشگر دیجیتال وات مصرفی لحظه‌ای و توان کافی برای شارژ همزمان لپ‌تاپ و گوشی در سفر.',
+                productId: 7
+            },
+            {
+                id: 'st5',
+                title: 'آلفا A7 IV',
+                tag: 'بررسی دوربین',
+                rating: '۹.۸',
+                image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80',
+                summary: 'فوکوس خودکار چشم فوق‌سریع و خروجی رنگ دقیق برای عکاسی تجاری و تولید محتوای ویدیویی.',
+                productId: 6
+            },
+            {
+                id: 'st6',
+                title: 'اکو استودیو',
+                tag: 'صدای محیطی',
+                rating: '۹.۱',
+                image: 'https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=400&q=80',
+                summary: 'تفکیک صوتی دالبی اتموس و هماهنگی سریع با اکوسیستم خانه هوشمند.',
+                productId: 5
+            },
+            {
+                id: 'st7',
+                title: 'ماوس ۶۰ گرمی',
+                tag: 'تست سرعت',
+                rating: '۹.۶',
+                image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=400&q=80',
+                summary: 'وزن فوق‌سبک ۶۰ گرم و دقت سنسور بالا برای واکنش سریع در بازی‌های رقابتی و طراحی.',
+                productId: 9
+            },
+            {
+                id: 'st8',
+                title: 'شارژر ۱۰۰W GaN',
+                tag: 'بررسی دما',
+                rating: '۹.۲',
+                image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=400&q=80',
+                summary: 'معماری نیترید گالیوم با سه پورت همزمان و ابعاد جمع‌وجور برای میز کار و سفر.',
+                productId: 10
+            },
+            {
+                id: 'st9',
+                title: 'نورپردازی Lines',
+                tag: 'دکور ستاپ',
+                rating: '۹.۴',
+                image: 'https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=400&q=80',
+                summary: 'خطوط نوری هوشمند هماهنگ با ریتم موسیقی برای فضای استودیو و اتاق گیمینگ.',
+                productId: 11
+            },
+            {
+                id: 'st10',
+                title: 'بند ۹ پرو',
+                tag: 'پایش ورزش',
+                rating: '۹.۰',
+                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80',
+                summary: 'نمایشگر AMOLED روشن، باتری تا ۲۱ روز و سنسورهای دقیق برای دویدن و تمرینات روزانه.',
+                productId: 12
+            }
+        ];
+
+        function openSupportModal() {
+            const modal = document.getElementById('storyReviewModal');
+            const content = document.getElementById('storyReviewContent');
+            content.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="text-xs font-extrabold bg-blue-500/15 text-blue-400 px-2.5 py-1 rounded-lg">پشتیبانی آنلاین هسته تکنولوژی</span>
+                    </div>
+                    <button onclick="closeStoryReviewModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">✕</button>
+                </div>
+                <h3 class="text-lg font-black">مشاوره خرید، گارانتی و پیگیری سفارش</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    کارشناسان فنی <strong class="text-blue-400">CORETECK</strong> آماده راهنمایی برای انتخاب گجت مناسب، بررسی سازگاری تجهیزات و بهره‌مندی از بن‌های تخفیف ۲٪ هستند.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-400 block text-[11px]">ساعات پاسخگویی آنلاین</span>
+                        <strong class="font-extrabold mt-0.5 block">همه‌روزه ۹:۰۰ الی ۲۲:۰۰</strong>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                        <span class="text-slate-400 block text-[11px]">کانال ارتباطی نمایشی</span>
+                        <strong class="font-extrabold text-cyan-400 mt-0.5 block">@CoreTeckSupport</strong>
+                    </div>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button onclick="closeStoryReviewModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">بستن</button>
+                    <button onclick="closeStoryReviewModal(); showToast('درخواست گفتگوی پشتیبانی آنلاین ثبت شد');" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#1D4ED8] text-white text-xs font-black cursor-pointer">
+                        شروع گفتگوی نمایشی
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // یادداشت‌های بررسی تخصصی زیر بنر
+        const quickReviews = [
+            {
+                badge: 'بررسی تخصصی گیمینگ',
+                score: '۹.۴ / ۱۰',
+                title: 'تست تاخیر و ارگونومی کیبوردهای کاستوم',
+                image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80',
+                body: 'در تست‌های تایپ طولانی و بازی‌های رقابتی، سوییچ‌های Hot-Swappable همراه با فریم آلومینیومی هم حس لمسی دقیق می‌دهند و هم لرزش اضافه را جذب می‌کنند.',
+                productId: 3
+            },
+            {
+                badge: 'مقایسه کیفیت صدا',
+                score: '۹.۷ / ۱۰',
+                title: 'قدرت حذف نویز هدفون‌های پرچمدار در سفر',
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
+                body: 'در محیط‌های شلوغ و صدای یکنواخت کابین یا مترو، حذف نویز هوشمند همراه با تفکیک فرکانس‌های میانی و باس، شنیدن طولانی را بدون خستگی گوش ممکن می‌کند.',
+                productId: 1
+            },
+            {
+                badge: 'آزمون شارژ و باتری',
+                score: '۹.۲ / ۱۰',
+                title: 'عملکرد واقعی پاوربانک‌های GaN پرقدرت',
+                image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=80',
+                body: 'استفاده از معماری GaN باعث شده در ابعاد جمع‌وجور، توان خروجی بالا و مدیریت دمای بهتری هنگام شارژ لپ‌تاپ و گوشی ارائه شود.',
+                productId: 7
+            }
+        ];
+
+        // ۶ دسته‌بندی تصویری فروشگاه هسته تکنولوژی (CoreTeck)
+        const categories = [
+            {
+                id: 'wearables',
+                name: 'گجت‌های پوشیدنی',
+                count: '۱۸ محصول',
+                image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'audio',
+                name: 'تجهیزات صوتی',
+                count: '۲۴ محصول',
+                image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'gaming',
+                name: 'لوازم گیمینگ',
+                count: '۳۲ محصول',
+                image: 'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'smarthome',
+                name: 'خانه هوشمند',
+                count: '۱۵ محصول',
+                image: 'https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'accessories',
+                name: 'لوازم جانبی موبایل',
+                count: '۴۵ محصول',
+                image: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'camera',
+                name: 'ابزار و دوربین',
+                count: '۱۴ محصول',
+                image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // محصولات تصویرمحور با عکس اصلی، عکس دوم برای هاور و گالری تصاویر در مودال
+        const products = [
+            {
+                id: 1,
+                title: 'هدفون بی‌سیم سونی WH-1000XM5',
+                category: 'audio',
+                categoryName: 'تجهیزات صوتی',
+                price: 17900000,
+                oldPrice: 20500000,
+                badge: '۱۲٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'نوع اتصال': 'بلوتوث ۵.۲ و جک ۳.۵ میلی‌متری',
+                    'حذف نویز': 'فناوری ANC پیشرفته با ۸ میکروفون',
+                    'عمر باتری': 'تا ۳۰ ساعت با حذف نویز فعال',
+                    'وزن': '۲۵۰ گرم فوق سبک'
+                },
+                desc: 'پرچمدار هدفون‌های حذف نویز سونی با کیفیت صدای استودیویی، مکالمه فوق شفاف و طراحی ارگونومیک برای استفاده طولانی‌مدت.'
+            },
+            {
+                id: 2,
+                title: 'ساعت هوشمند اپل واچ Series 10 تیتانیوم',
+                category: 'wearables',
+                categoryName: 'گجت‌های پوشیدنی',
+                price: 34500000,
+                oldPrice: 37800000,
+                badge: 'جدید',
+                badgeType: 'new',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'جنس بدنه': 'تیتانیوم گرید ۵ مقاوم',
+                    'نمایشگر': 'OLED همیشه‌روشن با روشنایی ۲۰۰۰ نیت',
+                    'مقاومت در برابر آب': 'تا عمق ۵۰ متر (مناسب شنا)',
+                    'سنسورها': 'ضربان قلب، اکسیژن خون، نوار قلب و دما'
+                },
+                desc: 'باریک‌ترین و پیشرفته‌ترین ساعت هوشمند اپل با نمایشگر بزرگ‌تر، شارژ فوق سریع و امکانات کامل پایش سلامت و ورزش.'
+            },
+            {
+                id: 3,
+                title: 'کیبورد مکانیکال کاستوم Keychron Q1 Pro',
+                category: 'gaming',
+                categoryName: 'لوازم گیمینگ',
+                price: 9400000,
+                oldPrice: 10800000,
+                badge: '۱۳٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.8,
+                images: [
+                    'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'ساختار بدنه': 'تمام آلومینیوم ماشین‌کاری CNC',
+                    'نوع سوییچ': 'مکانیکال Hot-Swappable',
+                    'اتصال': 'بی‌سیم بلوتوث و سیمی Type-C',
+                    'نورپردازی': 'RGB قابل برنامه‌ریزی با QMK/VIA'
+                },
+                desc: 'کیبورد مکانیکال حرفه‌ای با حس تایپ بی‌نظیر، کلیدهای PBT مقاوم و سازگاری کامل با ویندوز و مک.'
+            },
+            {
+                id: 4,
+                title: 'کنترلر بی‌سیم دوال‌سنس پلی‌استیشن ۵ Edge',
+                category: 'gaming',
+                categoryName: 'لوازم گیمینگ',
+                price: 11200000,
+                oldPrice: null,
+                badge: 'پرفروش',
+                badgeType: 'new',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'ماژول آنالوگ': 'قابل تعویض و تنظیم حساسیت',
+                    'دکمه‌های پشتی': '۲ پدل قابل برنامه‌ریزی',
+                    'بازخورد لمسی': 'تریگرهای تطبیقی Haptic',
+                    'اقلام همراه': 'کیف حمل اختصاصی و کابل بافته'
+                },
+                desc: 'کنترلر حرفه‌ای سونی مخصوص گیمرهای رقابتی با قابلیت شخصی‌سازی کامل پروفایل دکمه‌ها و طول حرکت تریگرها.'
+            },
+            {
+                id: 5,
+                title: 'اسپیکر هوشمند آمازون Echo Studio',
+                category: 'smarthome',
+                categoryName: 'خانه هوشمند',
+                price: 12600000,
+                oldPrice: 14200000,
+                badge: '۱۱٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.7,
+                images: [
+                    'https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'فناوری صدا': 'Dolby Atmos و صدای فضایی ۳۶۰ درجه',
+                    'توان خروجی': '۳۳۰ وات با ۵ درایور داخلی',
+                    'هاب هوشمند': 'پشتیبانی داخلی از Zigbee و Matter',
+                    'تنظیم خودکار': 'کالیبراسیون صوتی بر اساس ابعاد اتاق'
+                },
+                desc: 'قدرتمندترین اسپیکر هوشمند برای تجربه صدای فراگیر سینمایی در خانه همراه با کنترل تمام دستگاه‌های هوشمند.'
+            },
+            {
+                id: 6,
+                title: 'دوربین بدون آینه سونی Alpha A7 IV',
+                category: 'camera',
+                categoryName: 'ابزار و دوربین',
+                price: 118000000,
+                oldPrice: 124000000,
+                badge: 'حرفه‌ای',
+                badgeType: 'new',
+                rating: 5.0,
+                images: [
+                    'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'حسگر تصویر': '۳۳ مگاپیکسل Full-Frame Exmor R',
+                    'فیلم‌برداری': '4K 60p با عمق رنگ ۱۰ بیت',
+                    'فوکوس خودکار': 'تشخیص چشم انسان و حیوانات در لحظه',
+                    'لرزشگیر': '۵ محوره داخل بدنه'
+                },
+                desc: 'دوربین هیبریدی بی‌رقیب برای عکاسان و تولیدکنندگان محتوای حرفه‌ای با دقت رنگ فوق‌العاده و سرعت پردازش بالا.'
+            },
+            {
+                id: 7,
+                title: 'پاوربانک ۲۰۰۰۰ میلی‌آمپر انکر Prime 200W',
+                category: 'accessories',
+                categoryName: 'لوازم جانبی موبایل',
+                price: 6850000,
+                oldPrice: 7900000,
+                badge: '۱۳٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.8,
+                images: [
+                    'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'ظرفیت باتری': '۲۰۰۰۰ میلی‌آمپر ساعت',
+                    'توان خروجی کل': '۲۰۰ وات (مناسب مک‌بوک پرو)',
+                    'نمایشگر': 'صفحه دیجیتال رنگی نمایش توان لحظه‌ای',
+                    'درگاه‌ها': '۲ پورت USB-C و ۱ پورت USB-A'
+                },
+                desc: 'پاوربانک نسل جدید مجهز به فناوری GaN برای شارژ همزمان لپ‌تاپ و گوشی با بالاترین سرعت و ایمنی.'
+            },
+            {
+                id: 8,
+                title: 'ایرفون بی‌سیم اپل AirPods Pro 2 (USB-C)',
+                category: 'audio',
+                categoryName: 'تجهیزات صوتی',
+                price: 11900000,
+                oldPrice: 13200000,
+                badge: '۱۰٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'تراشه صوتی': 'Apple H2 با صدای تطبیقی',
+                    'مقاومت': 'استاندارد IP54 ضد گردوغبار و تعریق',
+                    'شارژدهی': 'تا ۳۰ ساعت همراه با کیس شارژ MagSafe',
+                    'کنترل لمسی': 'تنظیم صدا روی ساقه هدفون'
+                },
+                desc: 'محبوب‌ترین ایرفون بی‌سیم دنیا با حذف نویز دو برابری، حالت شفافیت هوشمند و کیس شارژ مجهز به اسپیکر داخلی.'
+            },
+            {
+                id: 9,
+                title: 'ماوس گیمینگ بی‌سیم لاجیتک G Pro X Superlight 2',
+                category: 'gaming',
+                categoryName: 'لوازم گیمینگ',
+                price: 8950000,
+                oldPrice: 9800000,
+                badge: '۹٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'وزن فوق سبک': '۶۰ گرم بدون سوراخ اضافه',
+                    'سنسور اپتیکال': 'HERO 2 با دقت تا ۳۲۰۰۰ DPI',
+                    'نرخ نمونه‌برداری': 'تا ۲۰۰۰ هرتز بی‌سیم LIGHTSPEED',
+                    'عمر باتری': 'تا ۹۵ ساعت حرکت مداوم'
+                },
+                desc: 'ماوس فوق سبک حرفه‌ای طراحی‌شده برای دقت بالا، حرکت روان روی پدهای گیمینگ و پاسخ‌دهی آنی در رقابت‌های سرعتی.'
+            },
+            {
+                id: 10,
+                title: 'شارژر دیواری سه‌پورت ۱۰۰ وات GaN هسته تکنولوژی',
+                category: 'accessories',
+                categoryName: 'لوازم جانبی موبایل',
+                price: 3650000,
+                oldPrice: 4100000,
+                badge: 'جدید',
+                badgeType: 'new',
+                rating: 4.8,
+                images: [
+                    'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'توان خروجی': 'حداکثر ۱۰۰ وات PD 3.0 / PPS',
+                    'تعداد درگاه': '۲ پورت USB-C و ۱ پورت USB-A',
+                    'فناوری ساخت': 'نیترید گالیوم (GaN) کم‌حرارت',
+                    'حفاظت ایمنی': 'محافظت چندلایه در برابر نوسان و دما'
+                },
+                desc: 'جایگزین یکپارچه چند آداپتور برای میز کار و سفر؛ مناسب شارژ سریع لپ‌تاپ، تبلت و گوشی هوشمند با کمترین اشغال فضا.'
+            },
+            {
+                id: 11,
+                title: 'لامپ و پنل نورپردازی هوشمند RGB نانولیف Lines',
+                category: 'smarthome',
+                categoryName: 'خانه هوشمند',
+                price: 14800000,
+                oldPrice: 16200000,
+                badge: '۹٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.8,
+                images: [
+                    'https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'نوع نورپردازی': '۱۶ میلیون رنگ RGBW با افکت پشت‌زمینه',
+                    'هماهنگی با ریتم': 'واکنش لحظه‌ای به صدا و موسیقی',
+                    'اتصال هوشمند': 'Wi-Fi، Thread و Matter',
+                    'نصب': 'چسب‌های بدون آسیب به دیوار'
+                },
+                desc: 'نورپردازی ماژولار مدرن برای دکوراسیون اتاق گیمینگ، استودیو طراحی و فضای نشیمن با کنترل از طریق اپلیکیشن.'
+            },
+            {
+                id: 12,
+                title: 'مچ‌بند هوشمند ورزشی شیائومی Smart Band 9 Pro',
+                category: 'wearables',
+                categoryName: 'گجت‌های پوشیدنی',
+                price: 4950000,
+                oldPrice: 5400000,
+                badge: 'پرفروش',
+                badgeType: 'new',
+                rating: 4.7,
+                images: [
+                    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'نمایشگر': 'AMOLED خمیده ۱.۷۴ اینچی با نرخ ۶۰ هرتز',
+                    'مقاومت': '5ATM مناسب شنا و فعالیت‌های آبی',
+                    'شارژدهی باتری': 'تا ۲۱ روز با استفاده استاندارد',
+                    'موقعیت‌یابی': 'GNSS داخلی مستقل برای دویدن و دوچرخه‌سواری'
+                },
+                desc: 'مچ‌بند هوشمند سبک و خوش‌فرم با نمایشگر روشن، گزارش دقیق خواب و بیش از ۱۵۰ حالت ورزشی.'
+            },
+            {
+                id: 13,
+                title: 'هدفون گیمینگ بی‌سیم استیل‌سریز Arctis Nova Pro',
+                category: 'gaming',
+                categoryName: 'لوازم گیمینگ',
+                price: 21500000,
+                oldPrice: 23800000,
+                badge: '۱۰٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'سیستم باتری': 'دو باتری قابل تعویض بدون قطعی',
+                    'صدای فضایی': '۳۶۰ درجه با داک کنترل OLED',
+                    'حذف نویز': 'ANC فعال ۴ میکروفونه',
+                    'سازگاری': 'PC، PS5 و موبایل همزمان'
+                },
+                desc: 'هدست گیمینگ پرچمدار با ایستگاه کنترل اختصاصی، تعویض سریع باتری و میکروفون جمع‌شونده هوش مصنوعی.'
+            },
+            {
+                id: 14,
+                title: 'هاب و داک تاندربولت ۴ انکر ۷۷۸ (۱۲ در ۱)',
+                category: 'accessories',
+                categoryName: 'لوازم جانبی موبایل',
+                price: 13400000,
+                oldPrice: 14900000,
+                badge: 'جدید',
+                badgeType: 'new',
+                rating: 4.8,
+                images: [
+                    'https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'سرعت انتقال': '۴۰ گیگابیت بر ثانیه Thunderbolt 4',
+                    'خروجی تصویر': 'پشتیبانی تا نمایشگر 8K یا سه مانیتور 4K',
+                    'توان شارژ': '۱۰۰ وات برای لپ‌تاپ اصلی',
+                    'پورت‌ها': 'HDMI، DisplayPort، LAN و کارت‌خوان SD'
+                },
+                desc: 'داک رومیزی حرفه‌ای برای طراحان گرافیک و تدوینگران جهت اتصال همزمان مانیتورهای 4K و حافظه‌های پرسرعت.'
+            },
+            {
+                id: 15,
+                title: 'میکروفون استودیویی USB شور MV7+ پادکست',
+                category: 'camera',
+                categoryName: 'ابزار و دوربین',
+                price: 16200000,
+                oldPrice: 17900000,
+                badge: 'پرفروش',
+                badgeType: 'new',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'نوع کپسول': 'داینامیک ایزوله‌کننده صدای محیط',
+                    'خروجی': 'دوگانه USB-C و XLR حرفه‌ای',
+                    'نوار لمسی': 'پنل LED هوشمند تنظیم گین و میوت',
+                    'پردازش DSP': 'حذف نویز بلادرنگ و Auto Level'
+                },
+                desc: 'میکروفون استاندارد تولید محتوا، استریم و پادکست با ایزوله‌سازی عالی صدا حتی در اتاق‌های بدون آکوستیک.'
+            },
+            {
+                id: 16,
+                title: 'قفل هوشمند درب ورودی آکارا U200 با اثر انگشت',
+                category: 'smarthome',
+                categoryName: 'خانه هوشمند',
+                price: 11800000,
+                oldPrice: 1300000,
+                badge: '۹٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.8,
+                images: [
+                    'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'روش بازگشایی': 'اثر انگشت، Apple Home Key، رمز و NFC',
+                    'پروتکل ارتباطی': 'Matter over Thread کم‌مصرف',
+                    'مقاومت': 'استاندارد IPX5 ضد رطوبت',
+                    'عمر باتری': 'تا ۶ ماه با باتری قابل شارژ'
+                },
+                desc: 'قفل هوشمند نسل جدید با بازگشایی لمسی سریع از طریق آیفون و اپل واچ و ثبت گزارش تردد در لحظه.'
+            },
+            {
+                id: 17,
+                title: 'ساعت هوشمند گارمین Fenix 8 AMOLED سایز ۴۷mm',
+                category: 'wearables',
+                categoryName: 'گجت‌های پوشیدنی',
+                price: 48900000,
+                oldPrice: 52000000,
+                badge: 'حرفه‌ای',
+                badgeType: 'new',
+                rating: 5.0,
+                images: [
+                    'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'شیشه محافظ': 'یاقوت کبود (Sapphire) ضد خش',
+                    'مقاومت غواصی': 'تا عمق ۴۰ متر با دکمه‌های ضدنشت',
+                    'چراغ قوه': 'LED داخلی چندحالته روی بدنه',
+                    'عمر باتری': 'تا ۱۶ روز در حالت ساعت هوشمند'
+                },
+                desc: 'ساعت ماجراجویی و ورزشی فوق‌مقاوم با نقشه‌های توپوگرافی آفلاین، مکالمه مستقیم و شارژدهی کم‌نظیر.'
+            },
+            {
+                id: 18,
+                title: 'اسپیکر پرتابل ضدآب مارشال Emberton III',
+                category: 'audio',
+                categoryName: 'تجهیزات صوتی',
+                price: 10400000,
+                oldPrice: 11600000,
+                badge: '۱۰٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'پخش صدا': 'صدای ۳۶۰ درجه True Stereophonic',
+                    'مقاومت محیطی': 'استاندارد IP67 ضد آب و گردوغبار',
+                    'شارژدهی': 'بیش از ۳۲ ساعت پخش مداوم',
+                    'نسخه بلوتوث': 'Bluetooth 5.3 LE Audio'
+                },
+                desc: 'طراحی کلاسیک راک‌اند‌رول با بدنه مقاوم سیلیکونی، بیس گرم و باتری ۳۲ ساعته برای سفر و میز کار.'
+            },
+            {
+                id: 19,
+                title: 'استند شارژ بی‌سیم ۳ در ۱ مگ‌سیف بلکین BoostCharge',
+                category: 'accessories',
+                categoryName: 'لوازم جانبی موبایل',
+                price: 7450000,
+                oldPrice: 8200000,
+                badge: '۹٪ تخفیف',
+                badgeType: 'discount',
+                rating: 4.8,
+                images: [
+                    'https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'استاندارد شارژ': 'Qi2 و MagSafe رسمی ۱۵ وات سریع',
+                    'ظرفیت همزمان': 'گوشی، ساعت هوشمند و ایرپاد',
+                    'طراحی پایه': 'فلزی سنگین و ضدلغزش روی میز',
+                    'زاویه دید': 'پشتیبانی کامل از حالت StandBy'
+                },
+                desc: 'پایه شارژ رومیزی مینیمال برای مرتب‌سازی کابل‌های میز کار و شارژ سریع همزمان سه دستگاه اپل.'
+            },
+            {
+                id: 20,
+                title: 'دوربین ورزشی اکشن DJI Osmo Action 5 Pro',
+                category: 'camera',
+                categoryName: 'ابزار و دوربین',
+                price: 24900000,
+                oldPrice: 26800000,
+                badge: 'جدید',
+                badgeType: 'new',
+                rating: 4.9,
+                images: [
+                    'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=85',
+                    'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85'
+                ],
+                specs: {
+                    'حسگر تصویر': '۱/۱.۳ اینچی نسل جدید با داینامیک رنج بالا',
+                    'لرزشگیر تصویر': 'HorizonSteady 360 درجه',
+                    'نمایشگر': 'دو صفحه لمسی OLED پرنور جلو و عقب',
+                    'عمر باتری': 'تا ۴ ساعت ضبط مداوم'
+                },
+                desc: 'دوربین اکشن جمع‌وجور با عملکرد فوق‌العاده در نور شب، تثبیت افق و اتصال مستقیم بی‌سیم به میکروفون DJI Mic.'
+            }
+        ];
+
+        // وضعیت برنامه
+        let currentSlide = 0;
+        let selectedCategory = null;
+        let searchQuery = '';
+        let cart = [];
+        let guidesVisible = false;
+
+        // فرمت قیمت به تومان فارسی
+        function formatPrice(num) {
+            return num.toLocaleString('fa-IR') + ' تومان';
+        }
+
+        function scrollToProducts() {
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // تغییر نمایش راهنمای ابعاد گرافیکی
+        function toggleDesignGuides() {
+            guidesVisible = !guidesVisible;
+            document.body.classList.toggle('guides-hidden', !guidesVisible);
+            const btnText = document.getElementById('guideBtnText');
+            btnText.textContent = guidesVisible ? 'مخفی کردن راهنمای ابعاد' : 'نمایش راهنمای ابعاد گرافیکی';
+            showToast(guidesVisible ? 'راهنمای ابعاد استاندارد روی تصاویر فعال شد' : 'راهنمای ابعاد مخفی شد');
+        }
+
+        // تغییر تم روشن و تیره
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // اسلایدر اصلی
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides.forEach((slide, i) => {
+                if (i === currentSlide) {
+                    slide.classList.remove('opacity-0', 'z-0');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'z-0');
+                }
+            });
+
+            dots.forEach((dot, i) => {
+                if (i === currentSlide) {
+                    dot.classList.remove('w-2', 'bg-white/40');
+                    dot.classList.add('w-7', 'bg-blue-500');
+                } else {
+                    dot.classList.remove('w-7', 'bg-blue-500');
+                    dot.classList.add('w-2', 'bg-white/40');
+                }
+            });
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+        function goToSlide(idx) { showSlide(idx); }
+        setInterval(nextSlide, 6500);
+
+        // رندر نوار استوری‌ها
+        function renderStories() {
+            const row = document.getElementById('storiesRow');
+            row.innerHTML = stories.map((st, idx) => `
+                <button onclick="openStoryModal(${idx})" class="group shrink-0 flex flex-col items-center gap-2 w-22 sm:w-24 cursor-pointer text-center">
+                    <div class="story-ring-active rounded-full transition-transform duration-300 group-hover:scale-105">
+                        <div class="story-ring-inner w-16 h-16 sm:w-18 sm:h-18 rounded-full overflow-hidden bg-slate-950 border-2 border-white dark:border-[#060913]">
+                            <img src="${st.image}" alt="${st.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 group-hover:text-blue-400 transition truncate w-full">${st.title}</span>
+                </button>
+            `).join('');
+        }
+
+        function openStoryModal(idx) {
+            const st = stories[idx];
+            if (!st) return;
+            const modal = document.getElementById('storyReviewModal');
+            const content = document.getElementById('storyReviewContent');
+            content.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold bg-blue-500/15 text-blue-400 px-2.5 py-1 rounded-lg">${st.tag}</span>
+                        <span class="text-xs font-extrabold text-amber-400">★ ${st.rating}</span>
+                    </div>
+                    <button onclick="closeStoryReviewModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">✕</button>
+                </div>
+                <div class="aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
+                    <img src="${st.image}" alt="${st.title}" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-lg font-black">${st.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${st.summary}</p>
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button onclick="closeStoryReviewModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">بستن</button>
+                    <button onclick="closeStoryReviewModal(); openProductModal(${st.productId});" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#1D4ED8] text-white text-xs font-black cursor-pointer">
+                        مشاهده محصول و مشخصات
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openReviewModal(idx) {
+            const rev = quickReviews[idx];
+            if (!rev) return;
+            const modal = document.getElementById('storyReviewModal');
+            const content = document.getElementById('storyReviewContent');
+            content.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold bg-cyan-500/15 text-cyan-400 px-2.5 py-1 rounded-lg">${rev.badge}</span>
+                        <span class="text-xs font-extrabold text-amber-400">★ ${rev.score}</span>
+                    </div>
+                    <button onclick="closeStoryReviewModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">✕</button>
+                </div>
+                <div class="h-48 rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
+                    <img src="${rev.image}" alt="${rev.title}" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-lg font-black">${rev.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${rev.body}</p>
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button onclick="closeStoryReviewModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">بستن</button>
+                    <button onclick="closeStoryReviewModal(); openProductModal(${rev.productId});" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-[#2563EB] to-[#1D4ED8] text-white text-xs font-black cursor-pointer">
+                        مشاهده کالای مرتبط
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeStoryReviewModal() {
+            const modal = document.getElementById('storyReviewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // رندر کارت‌های تصویری دسته‌بندی
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = categories.map(cat => {
+                const isActive = selectedCategory === cat.id;
+                return `
+                    <button onclick="filterByCategory('${cat.id}')" 
+                        class="relative aspect-square rounded-3xl overflow-hidden group text-right transition-all duration-300 cursor-pointer guides-active-border
+                        ${isActive ? 'ring-3 ring-blue-500 shadow-xl shadow-blue-600/25 scale-[1.02]' : 'border border-slate-200 dark:border-slate-800 hover:border-blue-500/60'}">
+                        
+                        <img src="${cat.image}" 
+                             onerror="this.src='https://placehold.co/500x500/0f172a/3b82f6?text=${encodeURIComponent(cat.name)}'"
+                             alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent"></div>
+                        
+                        <span class="dim-guide absolute top-2.5 right-2.5 bg-amber-400 text-slate-950 font-extrabold text-[10px] px-2 py-0.5 rounded-md shadow">
+                            500×500 px
+                        </span>
+
+                        <div class="absolute bottom-3.5 right-3.5 left-3.5 text-white">
+                            <h3 class="font-black text-sm sm:text-base leading-snug group-hover:text-blue-300 transition-colors">${cat.name}</h3>
+                            <span class="text-[11px] text-slate-300 block mt-0.5">${cat.count}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // فیلتر دسته‌بندی و جستجو
+        function filterByCategory(catId) {
+            selectedCategory = (selectedCategory === catId) ? null : catId;
+            updateFilterBadge();
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+            renderProducts();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            handleSearch('');
+        }
+
+        function resetFilters() {
+            selectedCategory = null;
+            clearSearch();
+            updateFilterBadge();
+            renderCategories();
+            renderProducts();
+        }
+
+        function updateFilterBadge() {
+            const badge = document.getElementById('activeFilterBadge');
+            const text = document.getElementById('activeFilterText');
+            if (selectedCategory) {
+                const cat = categories.find(c => c.id === selectedCategory);
+                text.textContent = `دسته‌بندی: ${cat.name}`;
+                badge.classList.remove('hidden');
+                badge.classList.add('inline-flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('inline-flex');
+            }
+        }
+
+        // رندر کارت‌های محصول تصویرمحور (Image-First Cards)
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = products.filter(p => {
+                const matchCat = !selectedCategory || p.category === selectedCategory;
+                const matchSearch = !searchQuery || 
+                    p.title.toLowerCase().includes(searchQuery) || 
+                    p.categoryName.toLowerCase().includes(searchQuery) ||
+                    p.desc.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (sortBy === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const hasSecondImg = product.images.length > 1;
+                return `
+                <article class="group bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-blue-500/70 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-600/15">
+                    <div>
+                        <!-- قاب مربعی تصویر محصول -->
+                        <div class="relative aspect-square bg-slate-100 dark:bg-slate-950 overflow-hidden guides-active-border">
+                            
+                            <!-- تصویر اصلی -->
+                            <img src="${product.images[0]}" 
+                                 onerror="this.src='https://placehold.co/1000x1000/0f172a/3b82f6?text=CORETECK'"
+                                 onclick="openProductModal(${product.id})"
+                                 alt="${product.title}" 
+                                 class="w-full h-full object-cover cursor-pointer transition-all duration-700 ${hasSecondImg ? 'group-hover:opacity-0 group-hover:scale-105' : 'group-hover:scale-110'}">
+                            
+                            <!-- تصویر دوم هنگام هاور (Hover Swap) -->
+                            ${hasSecondImg ? `
+                                <img src="${product.images[1]}" 
+                                     onerror="this.style.display='none'"
+                                     onclick="openProductModal(${product.id})"
+                                     alt="${product.title} نمای دوم" 
+                                     class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 group-hover:opacity-100 group-hover:scale-100 transition-all duration-700 cursor-pointer">
+                            ` : ''}
+
+                            <!-- راهنمای ابعاد ۱۰۰۰×۱۰۰۰ -->
+                            <span class="dim-guide absolute bottom-2 right-2 bg-amber-400 text-slate-950 font-extrabold text-[9px] px-1.5 py-0.5 rounded shadow-md z-20">
+                                1000×1000 px
+                            </span>
+
+                            <!-- نشان تخفیف یا جدید -->
+                            ${product.badge ? `
+                                <span class="absolute top-2 right-2 z-10 text-[10px] font-black px-2 py-0.5 rounded-lg shadow-md
+                                    ${product.badgeType === 'discount' ? 'bg-rose-500 text-white' : 'bg-[#2563EB] text-white'}">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+
+                            <!-- دکمه مشاهده سریع و گالری -->
+                            <button onclick="openProductModal(${product.id})" aria-label="مشاهده گالری و مشخصات" class="absolute top-2 left-2 z-10 w-7 h-7 rounded-lg bg-slate-950/60 hover:bg-[#2563EB] text-white backdrop-blur-md border border-white/15 flex items-center justify-center transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- عنوان و دسته‌بندی محصول -->
+                        <div class="p-2.5 pb-1.5 space-y-1">
+                            <div class="flex items-center justify-between text-[10px]">
+                                <span class="text-blue-600 dark:text-blue-400 font-bold truncate">${product.categoryName}</span>
+                                <span class="text-amber-500 font-bold shrink-0">★ ${product.rating.toLocaleString('fa-IR')}</span>
+                            </div>
+                            <h3 onclick="openProductModal(${product.id})" class="font-extrabold text-xs sm:text-[13px] leading-snug line-clamp-2 min-h-[2.4em] hover:text-blue-500 transition cursor-pointer">
+                                ${product.title}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- قیمت و دکمه افزودن به سبد خرید -->
+                    <div class="p-2.5 pt-1.5 flex items-center justify-between gap-1.5 border-t border-slate-100 dark:border-slate-800/60">
+                        <div class="min-w-0">
+                            ${product.oldPrice ? `<span class="block text-[10px] text-slate-400 line-through truncate">${product.oldPrice.toLocaleString('fa-IR')}</span>` : ''}
+                            <span class="text-xs sm:text-[13px] font-black text-slate-900 dark:text-white block truncate">${formatPrice(product.price)}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" aria-label="افزودن به سبد خرید" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-l from-[#2563EB] to-[#1D4ED8] hover:from-blue-500 hover:to-blue-600 text-white text-[11px] font-extrabold flex items-center gap-1 shadow-sm shadow-blue-600/20 transition cursor-pointer shrink-0">
+                            <span>+ سبد</span>
+                        </button>
+                    </div>
+                </article>
+            `}).join('');
+        }
+
+        // مودال جزئیات محصول همراه با گالری چندتصویری و جدول مشخصات
+        function openProductModal(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('modalContent');
+
+            const specRows = Object.entries(p.specs).map(([k, v]) => `
+                <div class="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800/80 text-xs">
+                    <span class="text-slate-400">${k}</span>
+                    <span class="font-bold text-slate-800 dark:text-slate-200">${v}</span>
+                </div>
+            `).join('');
+
+            const thumbs = p.images.map((imgUrl, idx) => `
+                <button onclick="document.getElementById('modalMainImg').src='${imgUrl}'" class="w-16 h-16 rounded-xl overflow-hidden border-2 border-transparent hover:border-cyan-400 focus:border-cyan-400 transition cursor-pointer bg-slate-950">
+                    <img src="${imgUrl}" alt="تصویر ${idx + 1}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+
+            content.innerHTML = `
+                <div class="md:col-span-6 space-y-3">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
+                        <img id="modalMainImg" src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        ${thumbs}
+                    </div>
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 px-2.5 py-1 rounded-lg">${p.categoryName}</span>
+                        <span class="text-xs font-bold text-amber-500">★ ${p.rating.toLocaleString('fa-IR')}</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-black leading-snug">${p.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.desc}</p>
+                    
+                    <div class="bg-slate-50 dark:bg-slate-950/60 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-800">
+                        <h4 class="text-xs font-extrabold text-cyan-500 mb-1.5">مشخصات فنی کلیدی</h4>
+                        ${specRows}
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between gap-4">
+                        <div>
+                            ${p.oldPrice ? `<span class="block text-xs text-slate-400 line-through">${formatPrice(p.oldPrice)}</span>` : ''}
+                            <span class="text-lg font-black text-cyan-600 dark:text-cyan-400">${formatPrice(p.price)}</span>
+                        </div>
+                        <button onclick="addToCart(${p.id}); closeProductModal();" class="px-5 py-3 rounded-2xl bg-gradient-to-l from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white text-xs sm:text-sm font-black shadow-lg transition cursor-pointer">
+                            افزودن به سبد خرید
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // منطق سبد خرید
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`«${product.title}» به سبد خرید اضافه شد`);
+        }
+
+        function changeQty(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const drawerCount = document.getElementById('drawerCount');
+            const container = document.getElementById('cartItemsContainer');
+            const totalEl = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems.toLocaleString('fa-IR');
+            drawerCount.textContent = `${totalItems.toLocaleString('fa-IR')} کالا`;
+            totalEl.textContent = formatPrice(totalPrice);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-14 space-y-3">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        </div>
+                        <p class="font-bold text-sm text-slate-500">سبد خرید شما خالی است</p>
+                        <p class="text-xs text-slate-400">محصولات مورد نظرتان را از فروشگاه اضافه کنید.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+                    <img src="${item.images[0]}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-950">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-extrabold truncate">${item.title}</h4>
+                        <span class="text-xs font-black text-cyan-600 dark:text-cyan-400 block mt-1">${formatPrice(item.price)}</span>
+                        <div class="flex items-center gap-2 mt-2">
+                            <div class="flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1 py-0.5">
+                                <button onclick="changeQty(${item.id}, 1)" class="w-5 h-5 rounded hover:bg-cyan-500 hover:text-slate-950 text-xs font-bold transition cursor-pointer">+</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty.toLocaleString('fa-IR')}</span>
+                                <button onclick="changeQty(${item.id}, -1)" class="w-5 h-5 rounded hover:bg-rose-500 hover:text-white text-xs font-bold transition cursor-pointer">-</button>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-[11px] text-rose-400 hover:text-rose-500 cursor-pointer">حذف</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('-translate-x-full');
+            }
+        }
+
+        function checkoutDemo() {
+            if (cart.length === 0) {
+                showToast('ابتدا محصولی به سبد خرید اضافه کنید');
+                return;
+            }
+            toggleCart(false);
+            showToast('در نسخه متصل به ووکامرس، در این مرحله به صفحه تسویه و درگاه بانکی هدایت می‌شوید');
+        }
+
+        // اعلان شناور
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStories();
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
